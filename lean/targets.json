@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-164145-C0EF-schulte-a299406-liouville-cube-mobius",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $a(n)$ be the integer coefficients of the formal Dirichlet series for OEIS A299406.\n\n$$\\sum_{n\\ge 1}\\frac{a(n)}{n^s}=\\frac{\\zeta(s)\\zeta(6s)}{\\zeta(2s)\\zeta(3s)}.$$\n\nLet $b(n)$ be the integer sequence OEIS A210826 determined by the formal Lambert series identity\n\n$$\\sum_{n\\ge 1}\\frac{b(n)x^n}{1-x^n}=\\sum_{m\\ge 1}x^{m^3}.$$\n\nLet $\\lambda(n)=(-1)^{\\Omega(n)}$ be the Liouville function (OEIS A008836), where $\\Omega(n)$ counts prime factors with multiplicity. Prove that for every positive integer $n$,\n\n$$a(n)=\\lambda(n)b(n).$$",
+          "title": "Schulte's OEIS A299406 product conjecture for the Liouville function and the cube Lambert series",
+          "value": "The identity expresses the coefficients of a quotient of zeta functions through the Liouville function and the sequence defined by a Lambert series for positive cubes."
+        },
+        "zh": {
+          "statement": "设 $a(n)$ 为 OEIS A299406 的形式狄利克雷级数的整数系数。\n\n$$\\sum_{n\\ge 1}\\frac{a(n)}{n^s}=\\frac{\\zeta(s)\\zeta(6s)}{\\zeta(2s)\\zeta(3s)}.$$\n\n设 $b(n)$ 为由下列形式兰伯特级数恒等式确定的整数数列 OEIS A210826。\n\n$$\\sum_{n\\ge 1}\\frac{b(n)x^n}{1-x^n}=\\sum_{m\\ge 1}x^{m^3}.$$\n\n记 $\\lambda(n)=(-1)^{\\Omega(n)}$ 为刘维尔函数（OEIS A008836），其中 $\\Omega(n)$ 按重数计入素因子。证明对每个正整数 $n$ 都有\n\n$$a(n)=\\lambda(n)b(n).$$",
+          "title": "舒尔特关于 OEIS A299406、刘维尔函数与立方数兰伯特级数的乘积猜想",
+          "value": "该恒等式用刘维尔函数与正立方数的兰伯特级数所定义的数列，表示黎曼 ζ 函数商的狄利克雷级数系数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Werner Schulte"
+        ],
+        "locator": "A299406, FORMULA (%F), “Conjecture: a(n) = A008836(n) * A210826(n).” NAME (%N) gives the Dirichlet series, OFFSET (%O) starts the sequence at 1, and AUTHOR (%A) credits Werner Schulte and dates the entry to 20 February 2018.",
+        "path": "README.md",
+        "prior_credit": "OEIS credits Werner Schulte for A299406 and presents the product formula as a conjecture. The cited fixed Trureturing declaration proves the full integer coefficient identity for every positive index.",
+        "revision": "e55efc354e8b6f97fd31fd8489e980ed044aafab",
+        "sha256": "97f994ac95773bbe33fb2cd7ceaa277c414a9ba293487d4152c2e5f99b9ac926"
+      },
+      "state": "preparing",
+      "target_digest": "60676d3322fe215943905389dc92509d12262947fab38406cac968f5d2a17cb4"
+    }
+  }
 }
