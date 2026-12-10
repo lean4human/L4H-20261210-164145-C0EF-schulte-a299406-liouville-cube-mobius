@@ -24,6 +24,30 @@
           "value": "该恒等式用刘维尔函数与正立方数的兰伯特级数所定义的数列，表示黎曼 ζ 函数商的狄利克雷级数系数。"
         }
       },
+      "review": {
+        "boundary_cases": "The source starts at one, where the factors and all three sequence values are one. Off-power lifts give zero and zero is excluded by positivity.",
+        "correspondence": {
+          "conclusion": "At every positive index the A299406 coefficient equals the ordinary integer product of Liouville and the A210826 coefficient.",
+          "correspondence": "Formal Dirichlet products give convolution and substitution of ks for s gives exact kth-power placement. Reciprocal zeta gives Möbius coefficients. Expanding the Lambert denominators identifies the divisor sum of b with the cube indicator, so Möbius inversion gives the frozen b. The definitions and pointwise equality coincide with the fixed result.",
+          "definitions": "Arithmetic-function zeta is constant one on positive indices. Its sixth lift and the second and third Möbius lifts supply the Dirichlet factors. Möbius inversion of the Lambert divisor sum recovers the second coefficient function. ArithmeticFunction.liouville is the sign of the multiplicity-counted prime-factor number.",
+          "hypotheses": "The sole variable premise is 0 < n for a natural index n. Every used lift has exponent 2, 3 or 6. All coefficient values are integers.",
+          "reviewer": "site-review-NajJLJBt-7SaTA0Q_HAT6_X1vScFiNonbbavNnz38Gs",
+          "scope": "The complete conjecture is represented under the stated formal coefficient interpretation at all positive indices. Analytic convergence and other asserted OEIS formulas are outside its scope.",
+          "source_statement": "A299406 FORMULA (%F), source.html line 242, states “Conjecture: a(n) = A008836(n) * A210826(n).” NAME, OFFSET and the two linked sequence titles supply definitions and the positive domain."
+        },
+        "dependencies": "Mathlib provides arithmetic functions, Liouville, Möbius and Nat.floorRoot. The fixed result at 5c944556f920f3b2806b458e82866ad0544e7b5b shares the frozen definitions. Server admission and proof CI remain pending.",
+        "domains": "The coefficient functions are integer valued and their source indices are positive naturals. ArithmeticFunction extends them by zero at zero.",
+        "evidence": {
+          "audit_sha256": "22a0f0515129fc5c219d6a6bdf8d1c25935d8313a3b43c309e886c82e36abf54",
+          "owner_pull_request": 1,
+          "proposal_sha256": "56cdf9da6f80d0f2c3bb4b10a24a502992b1948428393bb8edf56eeda365e704"
+        },
+        "nonvacuity": "One and every successor natural satisfy positivity. Explicit integer arithmetic functions determine the coefficients independently of the desired equality.",
+        "preparer": "site-publication-e55efc354e8b6f97fd31fd8489e980ed044aafab",
+        "reviewer": "site-review-NajJLJBt-7SaTA0Q_HAT6_X1vScFiNonbbavNnz38Gs",
+        "source_sha256": "97f994ac95773bbe33fb2cd7ceaa277c414a9ba293487d4152c2e5f99b9ac926",
+        "target_digest": "60676d3322fe215943905389dc92509d12262947fab38406cac968f5d2a17cb4"
+      },
       "source": {
         "authors": [
           "Werner Schulte"
@@ -34,7 +58,7 @@
         "revision": "e55efc354e8b6f97fd31fd8489e980ed044aafab",
         "sha256": "97f994ac95773bbe33fb2cd7ceaa277c414a9ba293487d4152c2e5f99b9ac926"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "60676d3322fe215943905389dc92509d12262947fab38406cac968f5d2a17cb4"
     }
   }
