@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Index one belongs to the domain and zero is excluded by the explicit positivity condition.",
+      "clause": "positive-domain",
+      "conclusion": "The equality is required at every positive integer including the unit, primes and composites.",
+      "definitions": "The source OFFSET field is 1,1 and sequence indices begin at one.",
+      "dependencies": "A299406 OFFSET (%O), source.html line 184, and frozen Target.lean line 23 establish this convention.",
+      "hypotheses": "The only index premise is positivity, agreeing with the first valid index.",
+      "nonvacuity": "Every successor natural satisfies positivity, giving infinitely many eligible indices.",
+      "quantifiers": "The source covers every positive integer n, and Lean quantifies over n : ℕ under 0 < n.",
+      "scope_and_credit": "This is the positive-index scope of the OEIS conjecture credited to Werner Schulte and of the fixed result.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At one the root is one, nonpowers give zero, and map_zero enforces the arithmetic-function zero convention.",
+      "clause": "power-lift",
+      "conclusion": "The lift at an exact kth power of m takes value f(m), and off exact powers returns zero.",
+      "definitions": "The floorRoot guard tests exact power placement and evaluates the original function at its root. ArithmeticFunction multiplication is Dirichlet convolution and arithmetic-function zeta is one on positive naturals.",
+      "dependencies": "Mathlib supplies Nat.floorRoot. Upstream exact-power and nonpower lemmas at lines 36–44 concern this identical guard.",
+      "hypotheses": "Every exponent used by the target is one of 2, 3 and 6, fulfilling the positive-exponent requirement.",
+      "nonvacuity": "One belongs to the exact-power branch for every used exponent and the other branch defines remaining values.",
+      "quantifiers": "The text defines a lift for positive exponent k and index n, with positive integer root m when it exists.",
+      "scope_and_credit": "The coefficient interpretation recorded in the archive is exactly the power-lift convention used by the fixed Trureturing definitions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Each of the four factors equals one at index one, giving coefficient one as in the OEIS data.",
+      "clause": "dirichlet",
+      "conclusion": "The four convolution factors defining SchulteA299406.a reproduce the numerator and reciprocal denominator factors in A299406 NAME.",
+      "definitions": "Zeta(s) gives constant one, zeta(6s) its sixth lift, and the reciprocals at 2s and 3s give the second and third lifts of Möbius. Dirichlet products are convolution.",
+      "dependencies": "A299406 NAME at source.html line 131 and archive lines 43–45 describe the coefficient reading. The upstream A definition at lines 28–31 is identical.",
+      "hypotheses": "The series is interpreted formally on positive indices with all factors integer valued.",
+      "nonvacuity": "Explicit integer arithmetic functions supply finite divisor sums at each positive index.",
+      "quantifiers": "The formal Dirichlet series ranges over every n at least one, with integer coefficients.",
+      "scope_and_credit": "This is the left coefficient of Schulte’s conjecture. Its formalization concerns the coefficient identity and excludes analytic convergence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At exponent one the cube indicator equals one giving b(1)=1. For noncube exponents the indicator is zero and inversion still determines b.",
+      "clause": "lambert",
+      "conclusion": "SchulteA299406.b is the convolution of μ and the third lift of ζ, exactly the A210826 coefficients.",
+      "definitions": "Expanding the denominators yields divisor sums of b, equal to the third lift of constant one. Möbius inversion gives b as μ convolved with this lift.",
+      "dependencies": "A210826 linked NAME at source.html line 242 and archive lines 46–49 provide this bridge. The upstream B definition at lines 33–34 has the same body.",
+      "hypotheses": "The Lambert identity is interpreted formally and coefficient extraction involves finite divisor sums.",
+      "nonvacuity": "The relation uniquely determines b because b(n) occurs with coefficient one in its own divisor sum.",
+      "quantifiers": "The Lambert sum ranges over positive integers n and the monomial sum over all positive cubes.",
+      "scope_and_credit": "A210826 provides the second coefficient function in the conjecture. The target faithfully represents its formal coefficient definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At one the prime-factor count is zero and the sign is one. At a prime power this count is the exponent.",
+      "clause": "liouville",
+      "conclusion": "The sign on the right of the product is exactly the named integer-valued Liouville function.",
+      "definitions": "ArithmeticFunction.liouville equals negative one to the multiplicity-counted prime factor number, matching A008836.",
+      "dependencies": "The A008836 linked title at source.html line 242 and upstream uses of liouville_apply and cardFactors_apply_prime_pow at lines 190–196 anchor the sign.",
+      "hypotheses": "The source starts at one and the target evaluates Liouville at the same positive natural index.",
+      "nonvacuity": "Every positive natural has a finite factorization, so the sign is defined on the full domain.",
+      "quantifiers": "For each positive n the source defines Liouville using the prime factor number counted with multiplicity.",
+      "scope_and_credit": "Schulte’s original conjecture invokes A008836, and the target uses the corresponding Mathlib function.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The equality includes one, prime powers and arbitrary composites. Zero lies outside the original index domain.",
+      "clause": "equality",
+      "conclusion": "The target asserts the equality a(n) equals Liouville(n) multiplied by b(n), preserving the affirmative source direction.",
+      "definitions": "The left coefficient is SchulteA299406.a and the right side is the ordinary integer product of ArithmeticFunction.liouville n and SchulteA299406.b n.",
+      "dependencies": "The result at upstream lines 139–210 has the same binder, positivity hypothesis and integer equation. Solution unfolds the definitions and invokes result n hn.",
+      "hypotheses": "The sole index premise is 0 < n. Both coefficients are explicit definitions with no further assumptions.",
+      "nonvacuity": "Positive indices exist and the three functions are explicitly defined, so the equality is substantive at every such index.",
+      "quantifiers": "The frozen proposition quantifies over all natural indices with positivity, reproducing the offset-one scope.",
+      "scope_and_credit": "Werner Schulte’s OEIS entry presents the conjecture. The fixed Trureturing theorem proves the complete coefficient identity and site CI will verify the proposed wrapper.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "56cdf9da6f80d0f2c3bb4b10a24a502992b1948428393bb8edf56eeda365e704",
+  "repository": "lean4human/L4H-20261210-164145-C0EF-schulte-a299406-liouville-cube-mobius",
+  "reviewer_operation": "site-review-NajJLJBt-7SaTA0Q_HAT6_X1vScFiNonbbavNnz38Gs",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The full supplied A299406 entry contains exactly one conjecture, FORMULA (%F) line 242. NAME at line 131, OFFSET at line 184, linked A008836 and A210826 titles at line 242, and AUTHOR at line 348 establish definitions, positive domain and credit. The frozen README reproduces the mathematical content and coefficient bridges. Other FORMULA entries at lines 236, 238, 240 and 244 are assertions without independent questions. The six clauses cover the positive domain, exact power lift and convolution, both integer coefficient definitions, Liouville sign and universal equality. The fixed result proves the entire coefficient scope.",
+  "source_digest": "97f994ac95773bbe33fb2cd7ceaa277c414a9ba293487d4152c2e5f99b9ac926",
+  "target_id": "proposition"
+}

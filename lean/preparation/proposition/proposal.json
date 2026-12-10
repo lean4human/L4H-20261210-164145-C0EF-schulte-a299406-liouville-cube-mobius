@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "All sequence indices are positive integers.",
+      "id": "positive-domain",
+      "lean_fragment": "∀ (n : ℕ), 0 < n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $\\mathbf{1}(n)=1$ for the arithmetic function that is one on positive integers, $\\mu$ for the Möbius function, and $\\star$ for Dirichlet convolution. For a positive integer $k$, if $n=m^k$ for a positive integer $m$, set $(L_k f)(n)=f(m)$. Set it to $0$ otherwise.",
+      "id": "power-lift",
+      "lean_fragment": "def SchulteA299406.liftPow (k : ℕ) (f : ArithmeticFunction ℤ) : ArithmeticFunction ℤ where\n  toFun n := if (Nat.floorRoot k n) ^ k = n then f (Nat.floorRoot k n) else 0\n  map_zero' := by simp",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $a(n)$ be the integer coefficients of the formal Dirichlet series for OEIS A299406.\n\n$$\\sum_{n\\ge 1}\\frac{a(n)}{n^s}=\\frac{\\zeta(s)\\zeta(6s)}{\\zeta(2s)\\zeta(3s)}.$$",
+      "id": "dirichlet",
+      "lean_fragment": "def SchulteA299406.a : ArithmeticFunction ℤ :=\n  (ζ : ArithmeticFunction ℤ) * SchulteA299406.liftPow 6 ζ *\n    SchulteA299406.liftPow 2 μ * SchulteA299406.liftPow 3 μ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $b(n)$ be the integer sequence OEIS A210826 determined by the formal Lambert series identity\n\n$$\\sum_{n\\ge 1}\\frac{b(n)x^n}{1-x^n}=\\sum_{m\\ge 1}x^{m^3}.$$",
+      "id": "lambert",
+      "lean_fragment": "def SchulteA299406.b : ArithmeticFunction ℤ :=\n  μ * SchulteA299406.liftPow 3 ζ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\lambda(n)=(-1)^{\\Omega(n)}$ be the Liouville function (OEIS A008836), where $\\Omega(n)$ counts prime factors with multiplicity.",
+      "id": "liouville",
+      "lean_fragment": "ArithmeticFunction.liouville n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that for every positive integer $n$,\n\n$$a(n)=\\lambda(n)b(n).$$",
+      "id": "equality",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (n : ℕ), 0 < n →\n    SchulteA299406.a n = ArithmeticFunction.liouville n * SchulteA299406.b n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e55efc354e8b6f97fd31fd8489e980ed044aafab",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition represents both formal series coefficients as integer arithmetic functions using exact power lifts and Dirichlet convolution. It asserts pointwise equality at every positive natural index. The cited fixed theorem proves this identity. Analytic convergence is outside the formal coefficient scope.",
+      "credit": "Werner Schulte is credited in A299406, dated 20 February 2018 in AUTHOR. FORMULA explicitly labels the product identity a conjecture. The cited fixed Trureturing declaration proves the full coefficient identity. The archive reports a literature reading dated 15 September 2026 and marks that historical reading as unverified.",
+      "motivation": "OEIS A299406 relates the integer Dirichlet coefficients of a zeta quotient to the Liouville function and the coefficients of a Lambert series for positive cubes. It connects arithmetic functions with divisor sums encoded in formal generating series.",
+      "statement": "Let $a(n)$ be the integer coefficients of the formal Dirichlet series for OEIS A299406.\n\n$$\\sum_{n\\ge 1}\\frac{a(n)}{n^s}=\\frac{\\zeta(s)\\zeta(6s)}{\\zeta(2s)\\zeta(3s)}.$$\n\nLet $b(n)$ be the integer sequence OEIS A210826 determined by the formal Lambert series identity\n\n$$\\sum_{n\\ge 1}\\frac{b(n)x^n}{1-x^n}=\\sum_{m\\ge 1}x^{m^3}.$$\n\nLet $\\lambda(n)=(-1)^{\\Omega(n)}$ be the Liouville function (OEIS A008836), where $\\Omega(n)$ counts prime factors with multiplicity. Prove that for every positive integer $n$,\n\n$$a(n)=\\lambda(n)b(n).$$",
+      "title": "Schulte's OEIS A299406 product conjecture for the Liouville function and the cube Lambert series"
+    },
+    "zh": {
+      "contribution": "冻结命题通过精确幂提升和狄利克雷卷积定义整数值算术函数，证明义务为每个正整数下标的逐点恒等式。所引固定定理覆盖这一全部范围。形式化范围为系数恒等式，解析收敛问题在其范围之外。",
+      "credit": "A299406 的 AUTHOR 栏署名 Werner Schulte，条目日期为 2018 年 2 月 20 日。FORMULA 栏明确将乘积等式标为猜想。固定版本的 Trureturing 定理证明了完整系数恒等式。档案记载 2026 年 9 月 15 日的文献查阅，并将该历史查阅标为尚未独立核实。",
+      "motivation": "OEIS A299406 猜想将黎曼 ζ 函数商的形式狄利克雷级数整数系数与刘维尔函数、正立方数兰伯特级数的系数联系起来。它涉及算术函数及形式级数所编码的约数和。",
+      "statement": "设 $a(n)$ 为 OEIS A299406 的形式狄利克雷级数的整数系数。\n\n$$\\sum_{n\\ge 1}\\frac{a(n)}{n^s}=\\frac{\\zeta(s)\\zeta(6s)}{\\zeta(2s)\\zeta(3s)}.$$\n\n设 $b(n)$ 为由下列形式兰伯特级数恒等式确定的整数数列 OEIS A210826。\n\n$$\\sum_{n\\ge 1}\\frac{b(n)x^n}{1-x^n}=\\sum_{m\\ge 1}x^{m^3}.$$\n\n记 $\\lambda(n)=(-1)^{\\Omega(n)}$ 为刘维尔函数（OEIS A008836），其中 $\\Omega(n)$ 按重数计入素因子。证明对每个正整数 $n$ 都有\n\n$$a(n)=\\lambda(n)b(n).$$",
+      "title": "舒尔特关于 OEIS A299406、刘维尔函数与立方数兰伯特级数的乘积猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-164145-C0EF-schulte-a299406-liouville-cube-mobius",
+  "review_scope": {
+    "boundary_cases": "The source starts at one, where the factors and all three sequence values are one. Off-power lifts give zero and zero is excluded by positivity.",
+    "correspondence": {
+      "conclusion": "At every positive index the A299406 coefficient equals the ordinary integer product of Liouville and the A210826 coefficient.",
+      "correspondence": "Formal Dirichlet products give convolution and substitution of ks for s gives exact kth-power placement. Reciprocal zeta gives Möbius coefficients. Expanding the Lambert denominators identifies the divisor sum of b with the cube indicator, so Möbius inversion gives the frozen b. The definitions and pointwise equality coincide with the fixed result.",
+      "definitions": "Arithmetic-function zeta is constant one on positive indices. Its sixth lift and the second and third Möbius lifts supply the Dirichlet factors. Möbius inversion of the Lambert divisor sum recovers the second coefficient function. ArithmeticFunction.liouville is the sign of the multiplicity-counted prime-factor number.",
+      "hypotheses": "The sole variable premise is 0 < n for a natural index n. Every used lift has exponent 2, 3 or 6. All coefficient values are integers.",
+      "reviewer": "site-review-NajJLJBt-7SaTA0Q_HAT6_X1vScFiNonbbavNnz38Gs",
+      "scope": "The complete conjecture is represented under the stated formal coefficient interpretation at all positive indices. Analytic convergence and other asserted OEIS formulas are outside its scope.",
+      "source_statement": "A299406 FORMULA (%F), source.html line 242, states “Conjecture: a(n) = A008836(n) * A210826(n).” NAME, OFFSET and the two linked sequence titles supply definitions and the positive domain."
+    },
+    "dependencies": "Mathlib provides arithmetic functions, Liouville, Möbius and Nat.floorRoot. The fixed result at 5c944556f920f3b2806b458e82866ad0544e7b5b shares the frozen definitions. Server admission and proof CI remain pending.",
+    "domains": "The coefficient functions are integer valued and their source indices are positive naturals. ArithmeticFunction extends them by zero at zero.",
+    "nonvacuity": "One and every successor natural satisfy positivity. Explicit integer arithmetic functions determine the coefficients independently of the desired equality.",
+    "preparer": "site-publication-e55efc354e8b6f97fd31fd8489e980ed044aafab",
+    "reviewer": "site-review-NajJLJBt-7SaTA0Q_HAT6_X1vScFiNonbbavNnz38Gs",
+    "source_sha256": "97f994ac95773bbe33fb2cd7ceaa277c414a9ba293487d4152c2e5f99b9ac926",
+    "target_digest": "60676d3322fe215943905389dc92509d12262947fab38406cac968f5d2a17cb4"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Werner Schulte"
+    ],
+    "locator": "A299406, FORMULA (%F), “Conjecture: a(n) = A008836(n) * A210826(n).” NAME (%N) gives the Dirichlet series, OFFSET (%O) starts the sequence at 1, and AUTHOR (%A) credits Werner Schulte and dates the entry to 20 February 2018.",
+    "path": "README.md",
+    "prior_credit": "OEIS credits Werner Schulte for A299406 and presents the product formula as a conjecture. The cited fixed Trureturing declaration proves the full integer coefficient identity for every positive index.",
+    "revision": "e55efc354e8b6f97fd31fd8489e980ed044aafab",
+    "sha256": "97f994ac95773bbe33fb2cd7ceaa277c414a9ba293487d4152c2e5f99b9ac926"
+  },
+  "source_digest": "97f994ac95773bbe33fb2cd7ceaa277c414a9ba293487d4152c2e5f99b9ac926",
+  "sources": {
+    "README.md": {
+      "sha256": "97f994ac95773bbe33fb2cd7ceaa277c414a9ba293487d4152c2e5f99b9ac926"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.NumberTheory.ArithmeticFunction.Liouville\nimport Mathlib.NumberTheory.ArithmeticFunction.Moebius\nimport Mathlib.Data.Nat.Factorization.Root\n\nopen ArithmeticFunction\nopen scoped ArithmeticFunction.zeta ArithmeticFunction.Moebius\n\n/-- Place each coefficient at its exact power for a positive exponent. -/\ndef SchulteA299406.liftPow (k : ℕ) (f : ArithmeticFunction ℤ) : ArithmeticFunction ℤ where\n  toFun n := if (Nat.floorRoot k n) ^ k = n then f (Nat.floorRoot k n) else 0\n  map_zero' := by simp\n\n/-- Dirichlet coefficients of A299406. -/\ndef SchulteA299406.a : ArithmeticFunction ℤ :=\n  (ζ : ArithmeticFunction ℤ) * SchulteA299406.liftPow 6 ζ *\n    SchulteA299406.liftPow 2 μ * SchulteA299406.liftPow 3 μ\n\n/-- The Möbius convolution for the cube Lambert series A210826. -/\ndef SchulteA299406.b : ArithmeticFunction ℤ :=\n  μ * SchulteA299406.liftPow 3 ζ\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ), 0 < n →\n    SchulteA299406.a n = ArithmeticFunction.liouville n * SchulteA299406.b n\n",
+    "state": "preparing",
+    "target_digest": "60676d3322fe215943905389dc92509d12262947fab38406cac968f5d2a17cb4"
+  },
+  "target_id": "proposition"
+}
